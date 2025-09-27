@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk Noodles Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: #ffffff;
+    color: #333;
+  }
+
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px;
+    background-color: #103975;
+    width: 100%;
+    height: 51px;
+    opacity: 1;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .navbar img.logo {
+    height: 40px; /* fits nicely inside 51px height */
+  }
+
+  .hamburger {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+  }
+  .hamburger::before,
+  .hamburger::after {
+    content:"";
+    position:absolute;
+    width:25px;height:3px;
+    background:#fff;left:0;
+  }
+  .hamburger::before { top:-8px;}
+  .hamburger::after { top:8px;}
+
+  /* Hero collage */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 10px;
+    padding: 20px;
+  }
+  .hero-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  /* Our Menu heading styled */
+  .menu-heading {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #103975;
+  }
+  .menu-heading span {
+    color: #f4a100; /* yellow part */
+  }
+
+  .heading-line {
+    width: 80%;
+    margin: 5px auto 20px;
+    border-bottom: 2px solid #103975;
+    position: relative;
+  }
+  .download-icon {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 0;
+    top: -10px;
+    cursor: pointer;
+  }
+
+  /* Choice of noodles */
+  .choice-heading {
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #103975;
+    margin: 20px auto;
+    max-width: 800px;
+  }
+  .choice-heading span {
+    color: #f4a100;
+  }
+
+  /* Dish list */
+  .menu-list {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+
+  .menu-item {
+    background: #fff7e9;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+  }
+
+  .menu-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #103975;
+  }
+  .menu-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .dropdown {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 15px;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    background: #fff;
+  }
+  .dropdown.open {
+    padding: 15px;
+    max-height: 1000px;
+  }
+  .dropdown img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .dropdown p {
+    font-size: 0.9rem;
+    margin: 5px 0;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar with your logo -->
+  <nav class="navbar">
+    <img src="logo.png" alt="Walk Noodles Logo" class="logo">
+    <div class="hamburger"></div>
+  </nav>
+
+  <!-- Hero collage -->
+  <section class="hero-grid">
+    <img src="Broccoli Cheese Dimsums.jpg" alt="">
+    <img src="Butter Chicken Noodles.jpg" alt="">
+    <img src="Chicken Chili Crisp Noodle.jpg" alt="">
+    <img src="Chicken Dumpling.jpg" alt="">
+    <img src="Chicken Gochujang Ramen.jpg" alt="">
+    <img src="Chicken Jajangmyeon Noodles.jpg" alt="">
+    <img src="Chicken Japchae Noodles.jpg" alt="">
+    <img src="Chicken Kimchi Ramen.jpg" alt="">
+  </section>
+
+  <!-- Heading -->
+  <h2 class="menu-heading">Our <span>Menu</span></h2>
+  <div class="heading-line">
+    <img src="download-icon.png" alt="download" class="download-icon">
+  </div>
+
+  <div class="choice-heading">Choice of <span>Noodles</span> Flavours</div>
+
+  <!-- Dish list -->
+  <section class="menu-list">
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Butter Chicken Noodles</div>
+        <div class="menu-price">345</div>
+      </div>
+      <div class="dropdown">
+        <img src="Butter Chicken Noodles.jpg" alt="Butter Chicken Noodles">
+        <p>Creamy butter chicken paired with spicy, garlicky noodles for a bold fusion of flavors.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Pad Thai</div>
+        <div class="menu-price">255 / 285</div>
+      </div>
+      <div class="dropdown">
+        <img src="Veg Pad Thai Noodles.jpg" alt="Pad Thai">
+        <p>Classic Thai stir-fried rice noodles with tamarind sauce and veggies.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Japchae</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="Veg Japchae Noodles.jpg" alt="Japchae">
+        <p>Korean glass noodles stir-fried with colorful vegetables.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Chilli Crisp Noodles</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="Chili Crisp Noodles.jpg" alt="Chilli Crisp Noodles">
+        <p>Spicy noodles tossed with crunchy chili crisp oil.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Street Style Chowmein</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="WalkNoodles.jpg" alt="Street Style Chowmein">
+        <p>Classic Indian street-style stir-fried chowmein noodles.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Teriyaki Noodles</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="Veg Terayaki Noodles.jpg" alt="Teriyaki Noodles">
+        <p>Noodles tossed with a rich and sweet Teriyaki sauce.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Jajangmyeon</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="Veg Jajangmyeon Noodles.jpg" alt="Jajangmyeon">
+        <p>Korean black bean sauce noodles with a savory-sweet taste.</p>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-top">
+        <div class="menu-name">Dan Dan Noodles</div>
+        <div class="menu-price">269 / 299</div>
+      </div>
+      <div class="dropdown">
+        <img src="DSC07250.jpg" alt="Dan Dan Noodles">
+        <p>Sichuan-style noodles with spicy, nutty, and savory sauce.</p>
+      </div>
+    </div>
+  </section>
+
+<script>
+  document.querySelectorAll(".menu-item").forEach(item=>{
+    const top=item.querySelector(".menu-top");
+    const dropdown=item.querySelector(".dropdown");
+    top.addEventListener("click",()=>{
+      dropdown.classList.toggle("open");
+    });
+  });
+</script>
+
+</body>
+</html>
